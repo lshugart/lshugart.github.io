@@ -21,7 +21,7 @@
 
   /* Top bar */
   .bar { display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:1rem; padding:1rem 0; font-size:.78rem; border-top:1px solid var(--red); }
-  .bar nav { display:flex; flex-direction:column; }
+.bar nav { display:flex; flex-direction:row; flex-wrap:wrap; gap:1.25rem; }
   .bar nav a, .bar .touch { text-decoration:none; }
   .bar nav a:hover, .bar .touch:hover { text-decoration:underline; }
   .bar .touch { text-align:right; text-decoration:underline; }
