@@ -67,6 +67,14 @@
   .about .who { font-size:.8rem; margin:0 0 .75rem; }
   .about p.big { font-size:clamp(1.7rem,3.8vw,3.3rem); line-height:1.02; letter-spacing:-.03em; margin:0; max-width:24ch; font-weight:400; }
 
+  /* Social bar */
+.social { display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--red); border-left:1px solid var(--red); margin-top:clamp(3rem,7vw,6rem); }
+.social a { text-decoration:none; border-right:1px solid var(--red); border-bottom:1px solid var(--red); padding:1rem; min-height:9rem; display:flex; flex-direction:column; justify-content:space-between; gap:1.5rem; }
+.social span { font-size:.78rem; }
+.social b { font-family:var(--serif); font-weight:400; font-size:clamp(1.8rem,3.5vw,3rem); line-height:1; letter-spacing:-.015em; }
+.social a:hover, .social a:focus-visible { background:var(--red); color:var(--cream); }
+@media (max-width:40rem) { .social { grid-template-columns:1fr 1fr; } }
+  
   /* Contact */
   .contact { padding-top:clamp(4rem,9vw,8rem); display:grid; grid-template-columns:1fr 1fr; gap:2rem; }
   .contact .serif { font-size:clamp(2.4rem,5.5vw,4.6rem); }
@@ -172,11 +180,15 @@
     <div>
       <h2 class="serif">Start the conversation</h2>
       <p>Have a tip, a story idea, a random thought? Let me hear it!</p>
-      <a href="mailto:laurelshugart@gmail.com">Get in touch</a>
+      <nav class="social" aria-label="Contact and social links">
+  <a href="https://x.com/laurelmshugart"><span>Follow</span><b>Twitter &#8599;</b></a>
+  <a href="https://www.linkedin.com/in/laurelshugart/"><span>Connect</span><b>LinkedIn &#8599;</b></a>
+  <a href="mailto:laurelshugart@gmail.com"><span>Write</span><b>Email &#8599;</b></a>
+  <a href="https://signal.me/#eu/D0kYI_lonudSpkXwUf6gf0qxKm9UkdH3X58PNaYKaH-7Nt2TpQdOw7ejihAN0Wbb"><span>Message securely</span><b>Signal &#8599;</b></a>
+</nav>
     </div>
   </section>
 
-  <div class="sign serif" aria-hidden="true">Laurel Shugart</div>
   <footer><span>&copy; <span id="y">2026</span> Laurel M. Shugart</span><span>Journalist</span></footer>
 </div>
 <script>
