@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laurel M. Shugart | Journalist</title>
+<meta name="description" content="Journalist interested in science and policy. Selected work from The Harvard Crimson and Harvard Magazine.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+  :root { --cream:#fffbec; --red:#c8281e; --serif:"Instrument Serif", Georgia, serif; --sans:"Inter Tight", system-ui, sans-serif; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--cream); color:var(--red); font-family:var(--sans); font-size:.95rem; line-height:1.35; }
+  a { color:inherit; }
+  a:focus-visible { outline:2px solid var(--red); outline-offset:3px; }
+  .page { padding:0 clamp(1rem,2.5vw,2.25rem); max-width:96rem; margin:0 auto; }
+  .serif { font-family:var(--serif); font-weight:400; letter-spacing:-.015em; line-height:.95; margin:0; }
+  .rule { border:0; border-top:1px solid var(--red); margin:0; }
+  .small { font-size:.8rem; }
+
+  /* Top bar */
+  .bar { display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:1rem; padding:1rem 0; font-size:.78rem; border-top:1px solid var(--red); }
+  .bar nav { display:flex; flex-direction:column; }
+  .bar nav a, .bar .touch { text-decoration:none; }
+  .bar nav a:hover, .bar .touch:hover { text-decoration:underline; }
+  .bar .touch { text-align:right; text-decoration:underline; }
+
+  /* Hero */
+  .hero { padding:clamp(3rem,10vw,9rem) 0 0; }
+  .hero h1 { font-size:clamp(4.2rem,15vw,15rem); }
+  .hero-sub { display:flex; justify-content:space-between; padding:1rem 0 clamp(2rem,5vw,4rem); font-size:.85rem; }
+
+  /* Section headers */
+  .head { display:flex; justify-content:space-between; align-items:flex-end; padding:clamp(3rem,7vw,6rem) 0 1.25rem; }
+  .head h2 { font-size:clamp(2.4rem,5.5vw,4.6rem); }
+  .head a { font-size:.8rem; text-decoration:underline; }
+  .head span { font-size:.8rem; }
+
+  /* Latest work: staggered tiles */
+  .work { display:grid; grid-template-columns:1.25fr 1fr 1.25fr; gap:1.25rem; align-items:start; }
+  .work a { text-decoration:none; display:block; }
+  .tile { position:relative; overflow:hidden; background:var(--red); color:var(--cream); display:flex; align-items:flex-end; padding:1rem; }
+  .tile.out { background:transparent; color:var(--red); border:1px solid var(--red); }
+  .tile small { font-size:.78rem; }
+  .tile img, .portrait img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+  .t1 { aspect-ratio:4/5; } .t2 { aspect-ratio:1/1; } .t3 { aspect-ratio:4/5.6; }
+  .cap { margin-top:.6rem; }
+  .cap strong { display:block; font-weight:500; font-size:1.05rem; line-height:1.15; }
+  .cap span { font-size:.78rem; }
+  .work a:hover .cap strong { text-decoration:underline; }
+
+  /* Stories boxes */
+  .stories { display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--red); border-left:1px solid var(--red); }
+  .stories a { text-decoration:none; border-right:1px solid var(--red); border-bottom:1px solid var(--red); padding:1rem; min-height:15rem; display:flex; flex-direction:column; justify-content:space-between; gap:2rem; font-size:1.2rem; line-height:1.12; letter-spacing:-.01em; }
+  .stories a:hover { background:var(--red); color:var(--cream); }
+  .stories small { font-size:.75rem; line-height:1.3; letter-spacing:0; }
+
+  /* Beats */
+  .beats { list-style:none; margin:0; padding:0; border-top:1px solid var(--red); }
+  .beats li { display:grid; grid-template-columns:1fr 2fr 2fr; gap:1rem; padding:.9rem 0; border-bottom:1px solid var(--red); font-size:1rem; }
+  .beats li p { margin:0; font-size:.8rem; max-width:52ch; }
+
+  /* About */
+  .about { padding-top:clamp(2rem,4vw,3rem); }
+  .about-grid { display:grid; grid-template-columns:minmax(10rem,16rem) 1fr; gap:clamp(1.25rem,3vw,2.5rem); align-items:start; }
+  .portrait { position:relative; overflow:hidden; aspect-ratio:4/5; background:var(--red); color:var(--cream); display:flex; align-items:flex-end; padding:.75rem; font-size:.78rem; }
+  .about .who { font-size:.8rem; margin:0 0 .75rem; }
+  .about p.big { font-size:clamp(1.7rem,3.8vw,3.3rem); line-height:1.02; letter-spacing:-.03em; margin:0; max-width:24ch; font-weight:400; }
+
+  /* Contact */
+  .contact { padding-top:clamp(4rem,9vw,8rem); display:grid; grid-template-columns:1fr 1fr; gap:2rem; }
+  .contact .serif { font-size:clamp(2.4rem,5.5vw,4.6rem); }
+  .contact p { max-width:46ch; margin:1rem 0 .75rem; }
+  .contact ul { list-style:none; margin:0; padding:0; font-size:.8rem; align-self:end; justify-self:end; text-align:left; }
+  .contact a { text-decoration:underline; }
+  .sign { font-size:clamp(3.4rem,14vw,14rem); padding:clamp(1.5rem,4vw,3rem) 0 1rem; white-space:nowrap; }
+  footer { display:flex; justify-content:space-between; padding:1rem 0 1.5rem; font-size:.78rem; border-top:1px solid var(--red); }
+
+  @media (max-width:60rem) {
+    .bar { grid-template-columns:1fr 1fr; }
+    .bar .touch { text-align:left; }
+    .work { grid-template-columns:1fr; }
+    .t1,.t2,.t3 { aspect-ratio:5/4; }
+    .stories { grid-template-columns:1fr 1fr; }
+    .beats li { grid-template-columns:2.5rem 1fr; }
+    .beats li p { grid-column:2; }
+    .contact { grid-template-columns:1fr; }
+    .about-grid { grid-template-columns:1fr; }
+    .portrait { max-width:16rem; }
+    .contact ul { justify-self:start; }
+  }
+  @media (max-width:34rem) { .stories { grid-template-columns:1fr; } .stories a { min-height:11rem; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="bar">
+    <div>L. Shugart</div>
+    <div><span id="clock">&nbsp;</span><br>Harvard and Cambridge</div>
+    <nav aria-label="Sections"><a href="#about">About</a><a href="#work">Work</a><a href="#beats">Beats</a></nav>
+    <a class="touch" href="#contact">Get in touch</a>
+  </div>
+
+  <header class="hero">
+    <h1 class="serif">Laurel M. Shugart</h1>
+    <div class="hero-sub"><span>Journalist</span><span>(Harvard Crimson &amp; Harvard Magazine)</span></div>
+  </header>
+
+  <section class="about" id="about" aria-label="About">
+    <div class="about-grid">
+      <!-- Put your photo at images/portrait.jpg (4:5 works best) -->
+      <div class="portrait"><span>Portrait</span><img src="images/portrait.jpg" alt="Laurel M. Shugart" onerror="this.remove()"></div>
+      <div>
+        <p class="who">I&rsquo;m Laurel Shugart<br>Journalist</p>
+        <p class="big">I report on Harvard and Cambridge with a focus on the people and decisions behind the headlines. Every story starts with a question worth asking.</p>
+      </div>
+    </div>
+  </section>
+
+    <section aria-label="Featured Stories">
+    <div class="head"><h2 class="serif">Selected stories</h2><a href="https://www.thecrimson.com/writer/1219435/Laurel_M._Shugart/">View all on The Crimson</a></div>
+    <div class="stories">
+      <a href="https://www.harvardmagazine.com/faculty/harvard-museum-comparative-zoology-stephane-pierce-curator-vertebrate-paleontology">Don&rsquo;t Call Stephanie Pierce A Paleontologist<small>Harvard Magazine<br>Faculty, Aug 10, 2026</small></a>
+      <a href="https://www.harvardmagazine.com/students/harvard-new-international-student-visa-rule">International Students Capped at 4 Years<small>Harvard Magazine<br>Students, Jul 29, 2026</small></a>
+      <a href="https://www.harvardmagazine.com/performing-arts/recombinant-dna-play">Cambridge Once Fought Harvard&rsquo;s DNA Research. Now There&rsquo;s a Play About It.<small>Harvard Magazine<br>Performing Arts, Jun 17, 2026</small></a>
+      <a href="https://www.thecrimson.com/writer/1219435/Laurel_M._Shugart/">City Council Suspends Police Use of Automated Cameras<small>The Harvard Crimson<br>News</small></a>
+      <a href="https://www.thecrimson.com/writer/1219435/Laurel_M._Shugart/">Two Arrested, Face Federal Charges in Harvard Medical School Explosion Case<small>The Harvard Crimson<br>News</small></a>
+      <a href="https://www.thecrimson.com/writer/1219435/Laurel_M._Shugart/">Harvard Brings On Yale Police Chief Anthony Campbell To Lead HUPD<small>The Harvard Crimson<br>News</small></a>
+      <a href="https://www.thecrimson.com/writer/1219435/Laurel_M._Shugart/">&lsquo;A Serious Underdog&rsquo;: Melanson Brings Progressive Platform to First Cambridge Campaign<small>The Harvard Crimson<br>News</small></a>
+      <a href="https://www.thecrimson.com/writer/1219435/Laurel_M._Shugart/">Pellet Gun Incident Involving HLS Prof. Apparently Not Motivated by Antisemitism<small>The Harvard Crimson<br>News</small></a>
+    </div>
+  </section>
+  
+  <section id="work" aria-label="Latest work">
+    <div class="head"><h2 class="serif">Latest work</h2><a href="https://www.harvardmagazine.com/writer/laurel-m-shugart">View all on Harvard Magazine</a></div>
+    <div class="work">
+      <a href="https://www.thecrimson.com/writer/1219435/Laurel_M._Shugart/">
+        <div class="tile t1"><span class="small">The Harvard Crimson</span><img src="images/work-1.jpg" alt="" onerror="this.remove()"></div>
+        <div class="cap"><strong>Cambridge Ends Contract With License Plate Reader Amid Concerns Over &lsquo;Breach of Trust&rsquo;</strong><span>(News)</span></div>
+      </a>
+      <a href="https://www.harvardmagazine.com/ai/data-center-siting-optimization">
+        <div class="tile out t2"><span class="small">Harvard Magazine</span><img src="images/work-2.jpg" alt="" onerror="this.remove()"></div>
+        <div class="cap"><strong>Where Should Data Centers Go?</strong><span>(AI, Aug 12, 2026)</span></div>
+      </a>
+      <a href="https://www.harvardmagazine.com/politics-and-law/cambridge-alcohol-drinking-rules-explained">
+        <div class="tile t3"><span class="small">Harvard Magazine</span><img src="images/work-3.jpg" alt="" onerror="this.remove()"></div>
+        <div class="cap"><strong>Last Call in Cambridge</strong><span>(Politics and Law, Jul 27, 2026)</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section id="beats" aria-label="Beats">
+    <div class="head"><h2 class="serif">Beats</h2><span>(what I cover)</span></div>
+    <ul class="beats">
+      <li><span>01</span><span>Campus news</span><p>Administration decisions, student life, and the policies that change how Harvard runs.</p></li>
+      <li><span>02</span><span>Public safety</span><p>Police, emergencies, and investigations on campus and in the surrounding community.</p></li>
+      <li><span>03</span><span>Cambridge politics</span><p>City Council votes, campaigns, and the relationship between the city and the University.</p></li>
+      <li><span>04</span><span>Faculty and research</span><p>Profiles and features on the scholars and ideas behind Harvard&rsquo;s work.</p></li>
+    </ul>
+  </section>
+
+  <section class="contact" id="contact" aria-label="Contact">
+    <div>
+      <h2 class="serif">Start the conversation</h2>
+      <p>Have a tip? I&rsquo;d like to hear from you.</p>
+      <a href="mailto:laurelshugart@gmail.com">Get in touch</a>
+    </div>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="https://www.thecrimson.com/writer/1219435/Laurel_M._Shugart/">The Crimson</a></li>
+      <li><a href="https://www.harvardmagazine.com/writer/laurel-m-shugart">Harvard Magazine</a></li>
+    </ul>
+  </section>
+
+  <div class="sign serif" aria-hidden="true">Laurel Shugart</div>
+  <footer><span>&copy; <span id="y">2026</span> Laurel M. Shugart</span><span>Journalist</span></footer>
+</div>
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+  var c = document.getElementById('clock');
+  function tick(){ c.textContent = new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit', second:'2-digit'}); }
+  tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>
